@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabelle Broise — Artiste Peintre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d98e;
+    --gold-dim: #7a6428;
+    --black: #0a0a0a;
+    --black-2: #111111;
+    --black-3: #1a1a1a;
+    --black-4: #222222;
+    --white: #f5f0e8;
+    --gray: #444444;
+    --gray-dim: #2a2a2a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+  /* ── TOP GOLD LINE ── */
+  .gold-line {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    z-index: 1000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 2px; left: 0; right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    z-index: 999;
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid #1e1a10;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    font-weight: 400;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #666;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-burger span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, #1a1505 0%, transparent 70%),
+      var(--black);
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 6px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 8px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-ornament {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 20px;
+  }
+  .hero-quote {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: #554433;
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    padding: 12px 36px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+    letter-spacing: 5px;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #333;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(var(--gold-dim), transparent);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 48px; }
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .gold-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  /* ── GALERIE ── */
+  #galerie { background: var(--black-2); }
+  .categories {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid #1e1a10;
+  }
+  .cat-btn {
+    background: none;
+    border: none;
+    padding: 12px 24px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #444;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+    font-family: var(--sans);
+  }
+  .cat-btn:hover { color: var(--gold); }
+  .cat-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    background: var(--black-3);
+  }
+  .gallery-item.tall { aspect-ratio: 3/4; }
+  .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s;
+    filter: brightness(0.85) sepia(0.1);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.04);
+    filter: brightness(1) sepia(0);
+  }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .gallery-overlay-sub {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* Placeholder works */
+  .work-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--black-3);
+    transition: all 0.4s;
+  }
+  .gallery-item:hover .work-placeholder { background: var(--black-4); }
+  .work-placeholder .wp-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #333;
+    text-transform: uppercase;
+  }
+  .wp-art {
+    width: 80%;
+    height: 60%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Colored art placeholders */
+  .art-1 { background: linear-gradient(135deg, #1a0a00, #3d2000, #1a0a00); }
+  .art-2 { background: linear-gradient(200deg, #050510, #0a1530, #050510); }
+  .art-3 { background: linear-gradient(45deg, #0a1a0a, #102010, #0a1a0a); }
+  .art-4 { background: linear-gradient(160deg, #1a1505, #2a2008, #1a1505); }
+  .art-5 { background: linear-gradient(100deg, #150510, #250820, #150510); }
+  .art-6 { background: linear-gradient(220deg, #0f0a00, #201500, #0f0a00); }
+  .art-7 { background: linear-gradient(300deg, #080808, #181818, #080808); }
+  .art-8 { background: linear-gradient(50deg, #0a0808, #1a1210, #0a0808); }
+  .art-9 { background: linear-gradient(170deg, #020810, #050f1a, #020810); }
+
+  /* ── PORTRAIT ── */
+  #portrait {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .portrait-img {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--black-3);
+    overflow: hidden;
+  }
+  .portrait-img::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px; right: -16px; bottom: -16px;
+    border: 1px solid var(--gold-dim);
+    z-index: 0;
+  }
+  .portrait-img-inner {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1505, #0a0a0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .portrait-initials {
+    font-family: var(--serif);
+    font-size: 96px;
+    font-weight: 300;
+    color: #1e1a10;
+    letter-spacing: -4px;
+  }
+  .portrait-text {}
+  .portrait-body {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .portrait-signature {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .portrait-stats {
+    display: flex;
+    gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #1e1a10;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+    letter-spacing: 2px;
+  }
+  .stat-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+  }
+
+  /* ── ACTUALITES ── */
+  #actualites { background: var(--black-2); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .news-item {
+    background: var(--black-3);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .news-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .news-item:hover { background: #161208; }
+  .news-item:hover::after { opacity: 1; }
+  .news-date {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .news-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .news-body {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .news-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .news-item:hover .news-link { color: var(--gold); }
+
+  /* ── CONTACT ── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-intro .section-title { margin-bottom: 24px; }
+  .contact-detail {
+    margin-bottom: 20px;
+  }
+  .contact-detail-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .contact-detail-value {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: #888;
+    font-style: italic;
+  }
+  .contact-form {}
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #222;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-input:focus,
+  .form-textarea:focus {
+    border-bottom-color: var(--gold);
+  }
+  .form-textarea {
+    resize: none;
+    height: 100px;
+  }
+  .form-submit {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    padding: 12px 36px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    background: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: var(--sans);
+    transition: all 0.3s;
+  }
+  .form-submit:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid #1a1505;
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+  }
+  .footer-copy {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #333;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #333;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .lightbox.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 32px; right: 40px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #555;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .lightbox-close:hover { color: var(--gold); }
+  .lightbox-content {
+    max-width: 70vw;
+    max-height: 80vh;
+    text-align: center;
+  }
+  .lightbox-art {
+    width: 500px;
+    height: 380px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .lightbox-sub {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.98);
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: #444;
+    text-decoration: none;
+    letter-spacing: 4px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    section { padding: 64px 24px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.wide { grid-column: span 2; }
+    #portrait { grid-template-columns: 1fr; gap: 40px; }
+    .news-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.wide { grid-column: span 1; }
+    .categories { overflow-x: auto; }
+    .hero-name { letter-spacing: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gold-line"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#galerie" onclick="closeMobile()">Galerie</a>
+  <a href="#portrait" onclick="closeMobile()">Portrait</a>
+  <a href="#actualites" onclick="closeMobile()">Actualités</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">ISABELLE BROISE</a>
+  <ul class="nav-links">
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#portrait">Portrait</a></li>
+    <li><a href="#actualites">Actualités</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Artiste Peintre &middot; Grenoble &middot; Isère</p>
+    <h1 class="hero-name">Isabelle Broise</h1>
+    <div class="hero-ornament"></div>
+    <p class="hero-quote">&ldquo;Entre abstrait et figuratif, ici &amp; là-bas&rdquo;</p>
+    <a href="#galerie" class="hero-cta">Découvrir la galerie</a>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <p class="section-eyebrow">Collections</p>
+  <h2 class="section-title">La <em>Galerie</em></h2>
+  <div class="gold-rule"></div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterGallery('all', this)">Tout</button>
+    <button class="cat-btn" onclick="filterGallery('80x80', this)">80&times;80</button>
+    <button class="cat-btn" onclick="filterGallery('100x100', this)">100&times;100</button>
+    <button class="cat-btn" onclick="filterGallery('street', this)">Street Art</button>
+    <button class="cat-btn" onclick="filterGallery('voyage', this)">Voyages</button>
+    <button class="cat-btn" onclick="filterGallery('people', this)">People</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <div class="gallery-item wide" data-cat="street" onclick="openLightbox('Rue de la Paix', 'Street Art · 120×80')">
+      <div class="work-placeholder">
+        <div class="wp-art art-1"></div>
+        <span class="wp-label">Street Art · 120×80</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Rue de la Paix</p>
+        <p class="gallery-overlay-sub">Street Art · 120×80 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item tall" data-cat="people" onclick="openLightbox('Portrait #3', 'People · 80×100')">
+      <div class="work-placeholder">
+        <div class="wp-art art-2"></div>
+        <span class="wp-label">People · 80×100</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Portrait #3</p>
+        <p class="gallery-overlay-sub">People · 80×100 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="80x80" onclick="openLightbox('Abstraction N°7', '80×80')">
+      <div class="work-placeholder">
+        <div class="wp-art art-3"></div>
+        <span class="wp-label">80×80</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Abstraction N°7</p>
+        <p class="gallery-overlay-sub">Acrylique · 80×80 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="voyage" onclick="openLightbox('Valparaíso', 'Voyages · 80×80')">
+      <div class="work-placeholder">
+        <div class="wp-art art-4"></div>
+        <span class="wp-label">Voyages · 80×80</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Valparaíso</p>
+        <p class="gallery-overlay-sub">Voyages · 80×80 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="100x100" onclick="openLightbox('Équinoxe', '100×100')">
+      <div class="work-placeholder">
+        <div class="wp-art art-5"></div>
+        <span class="wp-label">100×100</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Équinoxe</p>
+        <p class="gallery-overlay-sub">Huile · 100×100 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="street" onclick="openLightbox('Graffiti Alley', 'Street Art · 60×60')">
+      <div class="work-placeholder">
+        <div class="wp-art art-6"></div>
+        <span class="wp-label">Street Art · 60×60</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Graffiti Alley</p>
+        <p class="gallery-overlay-sub">Street Art · 60×60 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="80x80" onclick="openLightbox('Solstice', '80×80')">
+      <div class="work-placeholder">
+        <div class="wp-art art-7"></div>
+        <span class="wp-label">80×80</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Solstice</p>
+        <p class="gallery-overlay-sub">Acrylique · 80×80 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="people" onclick="openLightbox('Regard', 'People · 60×80')">
+      <div class="work-placeholder">
+        <div class="wp-art art-8"></div>
+        <span class="wp-label">People · 60×80</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Regard</p>
+        <p class="gallery-overlay-sub">People · 60×80 cm</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="100x100" onclick="openLightbox('Zénith', '100×100')">
+      <div class="work-placeholder">
+        <div class="wp-art art-9"></div>
+        <span class="wp-label">100×100</span>
+      </div>
+      <div class="gallery-overlay">
+        <p class="gallery-overlay-title">Zénith</p>
+        <p class="gallery-overlay-sub">Huile · 100×100 cm</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTRAIT -->
+<section id="portrait">
+  <div class="portrait-img">
+    <div class="portrait-img-inner">
+      <span class="portrait-initials">IB</span>
+    </div>
+  </div>
+  <div class="portrait-text">
+    <p class="section-eyebrow">Portrait</p>
+    <h2 class="section-title">L'<em>Artiste</em></h2>
+    <div class="gold-rule"></div>
+    <p class="portrait-body">
+      Passionnée d'art graphique depuis toujours, Isabelle Broise navigue entre abstrait et figuratif, entre "ici &amp; là-bas". Ses œuvres, teintées d'influences voyageuses et urbaines, témoignent d'une recherche constante entre la matière et la lumière.
+    </p>
+    <p class="portrait-body">
+      Installée à Grenoble, elle expose régulièrement en France et à l'international. Son travail interroge les frontières entre les genres picturaux, avec une palette riche et une gestuelle affirmée.
+    </p>
+    <p class="portrait-signature">Isabelle Broise</p>
+    <div class="portrait-stats">
+      <div>
+        <span class="stat-num">15+</span>
+        <span class="stat-label">années de pratique</span>
+      </div>
+      <div>
+        <span class="stat-num">40+</span>
+        <span class="stat-label">expositions</span>
+      </div>
+      <div>
+        <span class="stat-num">200+</span>
+        <span class="stat-label">œuvres</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITES -->
+<section id="actualites">
+  <p class="section-eyebrow">Agenda &amp; Presse</p>
+  <h2 class="section-title"><em>Actualités</em></h2>
+  <div class="gold-rule"></div>
+  <div class="news-grid">
+    <div class="news-item">
+      <p class="news-date">Juin 2026</p>
+      <h3 class="news-title">Exposition collective — Galerie de la Salle, Annecy</h3>
+      <p class="news-body">Isabelle Broise participe à l'exposition estivale réunissant douze artistes de la région Auvergne-Rhône-Alpes.</p>
+      <a href="#" class="news-link">Lire la suite →</a>
+    </div>
+    <div class="news-item">
+      <p class="news-date">Mars 2026</p>
+      <h3 class="news-title">Atelier ouvert — Journées Européennes des Métiers d'Art</h3>
+      <p class="news-body">Venez découvrir l'atelier et assister à une démonstration de peinture en direct, suivi d'une discussion sur les techniques mixtes.</p>
+      <a href="#" class="news-link">Lire la suite →</a>
+    </div>
+    <div class="news-item">
+      <p class="news-date">Octobre 2025</p>
+      <h3 class="news-title">Prix du jury — Salon des Artistes Grenoblois</h3>
+      <p class="news-body">La série "Là-bas" a reçu le prix du jury au salon annuel de Grenoble, saluant une démarche artistique singulière et cohérente.</p>
+      <a href="#" class="news-link">Lire la suite →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-intro">
+    <p class="section-eyebrow">Échangeons</p>
+    <h2 class="section-title">Me <em>Contacter</em></h2>
+    <div class="gold-rule"></div>
+    <p class="portrait-body" style="margin-bottom:40px;">
+      Pour une acquisition, une collaboration ou simplement partager votre ressenti sur une œuvre — je serai ravie de vous lire.
+    </p>
+    <div class="contact-detail">
+      <p class="contact-detail-label">Localisation</p>
+      <p class="contact-detail-value">Grenoble, Isère — France</p>
+    </div>
+    <div class="contact-detail">
+      <p class="contact-detail-label">Email</p>
+      <p class="contact-detail-value">contact@isabellebroise.com</p>
+    </div>
+    <div class="contact-detail">
+      <p class="contact-detail-label">Atelier</p>
+      <p class="contact-detail-value">Sur rendez-vous</p>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-group">
+      <label class="form-label" for="name">Nom</label>
+      <input class="form-input" id="name" type="text" placeholder="Votre nom">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-input" id="email" type="email" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="sujet">Sujet</label>
+      <input class="form-input" id="sujet" type="text" placeholder="Acquisition, collaboration...">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="message">Message</label>
+      <textarea class="form-textarea" id="message" placeholder="Votre message..."></textarea>
+    </div>
+    <button class="form-submit">Envoyer</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ISABELLE BROISE</span>
+  <span class="footer-copy">&copy; 2026 &mdash; Tous droits réservés</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <p class="lightbox-close">Fermer &times;</p>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <div class="lightbox-art" id="lightboxArt"></div>
+    <p class="lightbox-title" id="lightboxTitle"></p>
+    <p class="lightbox-sub" id="lightboxSub"></p>
+  </div>
+</div>
+
+<script>
+  // NAV scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  let mobileOpen = false;
+  function toggleMobile() {
+    mobileOpen = !mobileOpen;
+    document.getElementById('mobileMenu').classList.toggle('open', mobileOpen);
+  }
+  function closeMobile() {
+    mobileOpen = false;
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Gallery filter
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+
+  // Lightbox
+  const artClasses = ['art-1','art-2','art-3','art-4','art-5','art-6','art-7','art-8','art-9'];
+  let artIdx = 0;
+  function openLightbox(title, sub) {
+    const lb = document.getElementById('lightbox');
+    const art = document.getElementById('lightboxArt');
+    art.innerHTML = '';
+    const div = document.createElement('div');
+    div.style.cssText = 'width:100%;height:100%;';
+    div.className = artClasses[artIdx % artClasses.length];
+    artIdx++;
+    art.appendChild(div);
+    document.getElementById('lightboxTitle').textContent = title;
+    document.getElementById('lightboxSub').textContent = sub;
+    lb.classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
